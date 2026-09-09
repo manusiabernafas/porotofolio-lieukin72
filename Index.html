@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Kartun Saya!</title>
+    <!-- Mengambil font 'Balsamiq Sans' dan 'Comic Neue' dari Google Fonts agar nuansa kartunnya kuat -->
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Warna & Style Kartun */
+        :root {
+            --bg-color: #ffde59; /* Kuning cerah khas kartun */
+            --card-bg: #ffffff;
+            --primary: #ff5757;  /* Merah terang */
+            --secondary: #00d2fc;/* Biru terang */
+            --accent: #b9ff66;   /* Hijau neon */
+            --dark: #222222;     /* Hitam pekat untuk garis */
+            --shadow: 4px 4px 0px #222222; /* Bayangan keras ala komik */
+            --shadow-hover: 7px 7px 0px #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark);
+            line-height: 1.6;
+            /* Membuat latar belakang bermotif titik-titik (halftone dot) ala komik */
+            background-image: radial-gradient(#ff9f43 15%, transparent 16%);
+            background-size: 20px 20px;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            background-color: var(--primary);
+            border-bottom: 4px solid var(--dark);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0px 4px 0px var(--dark);
+        }
+
+        nav a {
+            font-family: 'Balsamiq Sans', cursive;
+            text-decoration: none;
+            color: var(--dark);
+            background: var(--card-bg);
+            padding: 8px 16px;
+            margin: 0 5px;
+            border: 3px solid var(--dark);
+            border-radius: 15px;
+            box-shadow: 2px 2px 0px var(--dark);
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.1s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--accent);
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--dark);
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* KARTU / SECTION GAYA KARTUN */
+        .cartoon-box {
+            background-color: var(--card-bg);
+            border: 4px solid var(--dark);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* HERO SECTION (PROFIL) */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background-color: var(--secondary);
+        }
+
+        .hero-img img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--dark);
+            object-fit: cover;
+            background-color: #fff;
+            box-shadow: 3px 3px 0px var(--dark);
+        }
+
+        .hero-text h1 {
+            font-family: 'Balsamiq Sans', cursive;
+            font-size: 2.5rem;
+            color: var(--dark);
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* JUDUL SECTION */
+        h2 {
+            font-family: 'Balsamiq Sans', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed var(--dark);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* SKILL BADGES */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            font-family: 'Balsamiq Sans', cursive;
+            background-color: var(--accent);
+            border: 3px solid var(--dark);
+            padding: 8px 15px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 0px var(--dark);
+            font-size: 1rem;
+        }
+
+        /* PROYEK GRID */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .project-card {
+            background-color: #fffae6;
+            border: 3px solid var(--dark);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 3px 3px 0px var(--dark);
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background-color: #fff;
+        }
+
+        .project-card h3 {
+            font-family: 'Balsamiq Sans', cursive;
+            margin-bottom: 10px;
+        }
+
+        /* TOMBOL AKSI (BUTTON) */
+        .btn-cartoon {
+            font-family: 'Balsamiq Sans', cursive;
+            background-color: var(--primary);
+            color: #fff;
+            border: 3px solid var(--dark);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--dark);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            transition: 0.1s;
+        }
+
+        .btn-cartoon:hover {
+            background-color: #ff3b3b;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--dark);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-family: 'Balsamiq Sans', cursive;
+            font-weight: bold;
+            background-color: var(--dark);
+            color: #fff;
+            border-top: 4px solid var(--dark);
+        }
+
+        /* RESPONSIF UNTUK HP */
+        @media (max-width: 600px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGASI -->
+    <header>
+        <nav>
+            <a href="#about">Tentang</a>
+            <a href="#skills">Keahlian</a>
+            <a href="#projects">Proyek</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+        <section id="about" class="cartoon-box hero">
+            <div class="hero-img">
+                <!-- Ganti link gambar di bawah dengan foto kartun / avatar kamu sendiri -->
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=CartoonPortfolio" alt="Avatar Kartun">
+            </div>
+            <div class="hero-text">
+                <h1>Halo, Semuanya! 👋</h1>
+                <p>Aku adalah seorang Web Developer & Desainer amatir yang suka membuat hal-hal kreatif, unik, dan penuh warna seperti komik!</p>
+            </div>
+        </section>
+
+        <!-- KEAHLIAN (SKILLS) -->
+        <section id="skills" class="cartoon-box">
+            <h2>🎨 Keahlianku</h2>
+            <p>Senjata andalanku dalam membuat web:</p>
+            <div class="skills-grid">
+                <span class="skill-tag">HTML5 & CSS3</span>
+                <span class="skill-tag">JavaScript Dasar</span>
+                <span class="skill-tag">Desain Kartun</span>
+                <span class="skill-tag">UI/UX Lucu</span>
+                <span class="skill-tag">Git & GitHub</span>
+            </div>
+        </section>
+
+        <!-- PROYEK (PROJECTS) -->
+        <section id="projects" class="cartoon-box">
+            <h2>🚀 Proyek Seru</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Game Tebak Angka</h3>
+                    <p>Game web sederhana yang interaktif dan seru dimainkan saat bosan.</p>
+                    <a href="#" class="btn-cartoon">Lihat Web</a>
+                </div>
+                <div class="project-card">
+                    <h3>Kalkulator Warna</h3>
+                    <p>Aplikasi kecil untuk mencampur warna HEX kode secara instan.</p>
+                    <a href="#" class="btn-cartoon">Lihat Web</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTAK -->
+        <section id="contact" class="cartoon-box" style="background-color: #ff9f43; text-align: center;">
+            <h2>📬 Hubungi Aku!</h2>
+            <p>Tertarik bekerja sama atau sekadar ingin menyapa? Jangan ragu hubungi aku ya!</p>
+            <a href="mailto:emailmu@example.com" class="btn-cartoon" style="background-color: #00d2fc; color: var(--dark);">Kirim Email ✉️</a>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Dibuat dengan ❤️ dan Semangat Kartun © 2026</p>
+    </footer>
+
+</body>
+</html>
